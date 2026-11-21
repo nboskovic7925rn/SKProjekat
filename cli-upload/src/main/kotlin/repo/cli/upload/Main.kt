@@ -10,6 +10,8 @@ import repo.core.model.RepositoryConfig
 import repo.spec.upload.RepositoryUploader
 import java.io.File
 import java.util.ServiceLoader
+import kotlin.system.exitProcess
+import java.io.IOException
 
 fun main(args: Array<String>) {
     if (args.size < 2) {
@@ -98,6 +100,13 @@ fun main(args: Array<String>) {
         println(e.message)
     } catch (e: JsonParseException) {
         println("Neispravan JSON: ${e.message}")
+    } catch (e: IOException){
+        println("Greska u komunikaciji: ${e.message}")
+    } catch (e: Exception){
+        println(e.message)
+    }
+    finally {
+        exitProcess(0)
     }
 }
 

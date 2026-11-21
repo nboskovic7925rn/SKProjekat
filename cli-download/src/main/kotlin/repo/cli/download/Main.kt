@@ -4,7 +4,11 @@ import repo.core.exception.RepositoryException
 import repo.core.model.ConflictStrategy
 import repo.spec.download.RepositoryDownloader
 import java.io.File
+import java.io.IOException
 import java.util.ServiceLoader
+import kotlin.system.exitProcess
+
+
 
 fun main(args: Array<String>) {
     if (args.size < 2) {
@@ -60,8 +64,15 @@ fun main(args: Array<String>) {
         }
     } catch (e: RepositoryException) {
         println(e.message)
-    } catch (e: IllegalArgumentException) {
+    }catch (e: IllegalArgumentException) {
         println(e.message)
+    }catch (e: IOException){
+        println("Greska u komunikaciji: ${e.message}")
+    } catch (e: Exception){
+        println(e.message)
+    }
+    finally {
+        exitProcess(0)
     }
 }
 
